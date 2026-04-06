@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { COMPANY, NAV_LINKS } from '@/lib/constants';
+import FadeIn from '@/components/animations/FadeIn';
 
 export default function Footer() {
   return (
@@ -8,11 +11,11 @@ export default function Footer() {
         {/* Main footer content */}
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <FadeIn className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center gap-3">
               <div className="relative">
-                <div className="h-8 w-8 border border-white/30" />
-                <div className="absolute inset-1 border border-white/50" />
+                <div className="h-8 w-8 border border-white/30 transition-all duration-500 group-hover:border-copper/50" />
+                <div className="absolute inset-1 border border-white/50 transition-all duration-500 group-hover:border-copper" />
               </div>
               <div className="flex flex-col">
                 <span className="font-heading text-base font-bold leading-tight text-white">
@@ -33,7 +36,7 @@ export default function Footer() {
                   href={COMPANY.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/10 text-steel-400 transition-all hover:border-copper/40 hover:text-copper"
+                  className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/10 text-steel-400 transition-all duration-500 hover:border-copper/40 hover:text-copper hover:shadow-sm hover:shadow-copper/10"
                   aria-label="Follow us on Instagram"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -42,10 +45,10 @@ export default function Footer() {
                 </a>
               )}
             </div>
-          </div>
+          </FadeIn>
 
           {/* Quick Links */}
-          <div>
+          <FadeIn delay={0.1}>
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-steel-300">
               Navigation
             </h3>
@@ -54,17 +57,17 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-steel-400 transition-colors hover:text-copper"
+                    className="text-sm text-steel-400 transition-colors duration-300 hover:text-copper"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </FadeIn>
 
           {/* Services */}
-          <div>
+          <FadeIn delay={0.15}>
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-steel-300">
               Services
             </h3>
@@ -74,7 +77,7 @@ export default function Footer() {
                   <li key={service}>
                     <Link
                       href="/services"
-                      className="text-sm text-steel-400 transition-colors hover:text-copper"
+                      className="text-sm text-steel-400 transition-colors duration-300 hover:text-copper"
                     >
                       {service}
                     </Link>
@@ -82,10 +85,10 @@ export default function Footer() {
                 )
               )}
             </ul>
-          </div>
+          </FadeIn>
 
           {/* Contact */}
-          <div>
+          <FadeIn delay={0.2}>
             <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-steel-300">
               Contact
             </h3>
@@ -93,7 +96,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${COMPANY.phone}`}
-                  className="flex items-start gap-3 text-sm text-steel-400 transition-colors hover:text-copper"
+                  className="flex items-start gap-3 text-sm text-steel-400 transition-colors duration-300 hover:text-copper"
                 >
                   <svg className="mt-0.5 h-4 w-4 shrink-0 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -104,7 +107,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="flex items-start gap-3 text-sm text-steel-400 transition-colors hover:text-copper"
+                  className="flex items-start gap-3 text-sm text-steel-400 transition-colors duration-300 hover:text-copper"
                 >
                   <svg className="mt-0.5 h-4 w-4 shrink-0 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -124,7 +127,7 @@ export default function Footer() {
                 </span>
               </li>
             </ul>
-          </div>
+          </FadeIn>
         </div>
 
         {/* Bottom bar */}

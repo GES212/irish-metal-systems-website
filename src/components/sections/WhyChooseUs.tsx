@@ -6,8 +6,11 @@ import FadeIn from '@/components/animations/FadeIn';
 export default function WhyChooseUs() {
   return (
     <section className="relative bg-brand-dark py-20 md:py-28 overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        {/* Full-width editorial layout — heading left, content right */}
+      {/* Subtle background glow */}
+      <div className="absolute top-1/2 right-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/2 rounded-full bg-copper/[0.02] blur-[100px] animate-glow-drift" />
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Full-width editorial layout */}
         <div className="grid gap-16 lg:grid-cols-12">
           {/* Left column — sticky heading */}
           <FadeIn className="lg:col-span-4">
@@ -29,17 +32,17 @@ export default function WhyChooseUs() {
             </div>
           </FadeIn>
 
-          {/* Right column — staggered value props, no cards */}
+          {/* Right column — staggered value props */}
           <div className="space-y-12 lg:col-span-7 lg:col-start-6 lg:space-y-16">
             {VALUE_PROPOSITIONS.map((prop, i) => (
-              <FadeIn key={prop.title} delay={i * 0.08}>
+              <FadeIn key={prop.title} delay={i * 0.1}>
                 <div className="group">
                   <div className="flex items-start gap-6">
-                    <span className="mt-1 shrink-0 font-heading text-4xl font-bold leading-none text-brand-charcoal-light transition-colors group-hover:text-copper/30">
+                    <span className="mt-1 shrink-0 font-heading text-4xl font-bold leading-none text-brand-charcoal-light transition-colors duration-700 group-hover:text-copper/30">
                       0{i + 1}
                     </span>
                     <div>
-                      <h3 className="font-heading text-xl font-semibold text-white">
+                      <h3 className="font-heading text-xl font-semibold text-white transition-colors duration-500 group-hover:text-copper-light">
                         {prop.title}
                       </h3>
                       <p className="mt-2 max-w-md text-base leading-relaxed text-steel-400">

@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState, Children, cloneElement, isValidElement } from 'react';
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
 interface StaggerChildrenProps {
@@ -9,56 +10,59 @@ interface StaggerChildrenProps {
   className?: string;
 }
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-export const staggerItem = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
-    },
-  },
-};
-
 export default function StaggerChildren({
   children,
   staggerDelay = 0.12,
   className,
 }: StaggerChildrenProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
 
-  const variants = {
-    ...container,
-    show: {
-      ...container.show,
-      transition: { staggerChildren: staggerDelay },
-    },
-  };
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold: 0.1, rootMargin: '-60px' }
+    );
+
+    observer.observe(element);
+    const timeout = setTimeout(() => setIsVisible(true), 3000);
+
+    return () => {
+      observer.unobserve(element);
+      clearTimeout(timeout);
+    };
+  }, []);
 
   return (
-    <motion.div
-      variants={variants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: '-60px' }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={clsx(className)}>
+      {Children.map(children, (child, i) => {
+        if (!isValidElement(child)) return child;
+        return (
+          <div
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${i * staggerDelay}s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${i * staggerDelay}s`,
+            }}
+          >
+            {child}
+          </div>
+        );
+      })}
+    </div>
   );
 }

@@ -12,8 +12,11 @@ export default function CTABanner({
   subtitle,
 }: CTABannerProps) {
   return (
-    <section className="relative bg-brand-dark py-16 md:py-20">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <section className="relative bg-brand-dark py-16 md:py-20 overflow-hidden">
+      {/* Subtle gradient accent */}
+      <div className="absolute inset-0 bg-gradient-to-r from-copper/[0.02] via-transparent to-copper/[0.02]" />
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <FadeIn>
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
             <div>
@@ -27,7 +30,7 @@ export default function CTABanner({
                   Call{' '}
                   <a
                     href={`tel:${COMPANY.phone}`}
-                    className="font-medium text-white transition-colors hover:text-copper"
+                    className="font-medium text-white transition-colors duration-300 hover:text-copper"
                   >
                     {COMPANY.phone}
                   </a>
@@ -37,10 +40,10 @@ export default function CTABanner({
             </div>
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center gap-3 bg-copper px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-copper-light"
+              className="group inline-flex shrink-0 items-center gap-3 bg-copper px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-500 hover:bg-copper-light hover:shadow-lg hover:shadow-copper/20 hover:-translate-y-0.5"
             >
               Get in touch
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
               </svg>
             </Link>

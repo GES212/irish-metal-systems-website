@@ -27,7 +27,7 @@ export default function Header() {
     <>
       <header
         className={clsx(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
           isScrolled
             ? 'bg-brand-darkest/95 backdrop-blur-md shadow-lg shadow-black/20 py-3'
             : 'bg-transparent py-5'
@@ -37,8 +37,8 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="group flex items-center gap-3">
             <div className="relative">
-              <div className="h-10 w-10 border border-white/30 transition-colors duration-300 group-hover:border-copper/60" />
-              <div className="absolute inset-1 border border-white/50 transition-colors duration-300 group-hover:border-copper" />
+              <div className="h-10 w-10 border border-white/30 transition-all duration-500 group-hover:border-copper/60 group-hover:shadow-sm group-hover:shadow-copper/10" />
+              <div className="absolute inset-1 border border-white/50 transition-all duration-500 group-hover:border-copper" />
             </div>
             <div className="flex flex-col">
               <span className="font-heading text-lg font-bold leading-tight tracking-tight text-white">
@@ -57,7 +57,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  'relative px-4 py-2 text-sm font-medium uppercase tracking-wider transition-colors duration-200',
+                  'relative px-4 py-2 text-sm font-medium uppercase tracking-wider transition-colors duration-300',
                   pathname === link.href
                     ? 'text-copper'
                     : 'text-steel-200 hover:text-white'
@@ -85,9 +85,9 @@ export default function Header() {
               className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
               aria-label="Open menu"
             >
-              <span className="h-0.5 w-6 bg-white transition-transform" />
-              <span className="h-0.5 w-6 bg-white transition-opacity" />
-              <span className="h-0.5 w-4 bg-white transition-transform ml-auto" />
+              <span className="h-0.5 w-6 bg-white transition-transform duration-300" />
+              <span className="h-0.5 w-6 bg-white transition-opacity duration-300" />
+              <span className="h-0.5 w-4 bg-white transition-transform duration-300 ml-auto" />
             </button>
           </div>
         </div>

@@ -22,12 +22,168 @@
   --font-heading: var(--font-montserrat);
 }
 
-/* Smooth scrolling */
+/* ═══════════════════════════════════
+   Premium Keyframe Animations
+   ═══════════════════════════════════ */
+
+/* Hero entrance animations — CSS-based for guaranteed visibility */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Premium background animations */
+@keyframes glow-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.03;
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+    opacity: 0.06;
+  }
+  66% {
+    transform: translate(-20px, 15px) scale(0.97);
+    opacity: 0.04;
+  }
+}
+
+@keyframes glow-drift-alt {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-15px, 10px) scale(1.03);
+    opacity: 0.6;
+  }
+}
+
+/* Subtle shimmer for accent elements */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Scroll indicator pulse */
+@keyframes scroll-pulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Section content reveal — smooth entrance for each section */
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Copper accent line expansion */
+@keyframes line-expand {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Subtle floating animation */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Progress bar */
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Copper glow pulse for buttons and accents */
+@keyframes copper-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 121, 65, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 2px rgba(200, 121, 65, 0.15);
+  }
+}
+
+/* Border glow animation */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(200, 121, 65, 0.2);
+  }
+  50% {
+    border-color: rgba(200, 121, 65, 0.5);
+  }
+}
+
+/* ═══════════════════════════════════
+   Base Styles
+   ═══════════════════════════════════ */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Base body styles */
 body {
   background-color: var(--color-brand-darkest);
   color: var(--color-steel-100);
@@ -36,7 +192,116 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar for dark theme */
+/* ═══════════════════════════════════
+   Text Visibility Guarantees
+   ═══════════════════════════════════ */
+
+/* Force main content area to always be visible */
+main {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hero CSS entrance classes — guaranteed to work without JS */
+.hero-tagline {
+  animation: hero-fade-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-title {
+  animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.hero-subtitle {
+  animation: hero-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+.hero-cta {
+  animation: hero-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+
+.hero-stats {
+  animation: hero-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+
+.hero-line {
+  animation: hero-line-draw 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  transform-origin: left;
+}
+
+.hero-scroll {
+  animation: scroll-pulse 2.5s ease-in-out infinite 1.4s;
+  opacity: 0;
+  animation-fill-mode: both;
+}
+
+/* ═══════════════════════════════════
+   Premium Hover & Transition Utilities
+   ═══════════════════════════════════ */
+
+/* Smooth lift effect */
+.hover-lift {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* Copper glow on hover */
+.hover-copper-glow {
+  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-copper-glow:hover {
+  box-shadow: 0 0 30px rgba(200, 121, 65, 0.12);
+}
+
+/* Smooth scale */
+.hover-scale {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Premium background glow animation classes */
+.animate-glow-drift {
+  animation: glow-drift 12s ease-in-out infinite;
+}
+
+.animate-glow-drift-alt {
+  animation: glow-drift-alt 15s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 8s linear infinite;
+}
+
+.animate-copper-pulse {
+  animation: copper-pulse 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════
+   Smooth Global Transitions
+   ═══════════════════════════════════ */
+
+/* All links and buttons get smooth transitions */
+a, button {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ═══════════════════════════════════
+   Custom Scrollbar
+   ═══════════════════════════════════ */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -48,25 +313,40 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-brand-charcoal);
   border-radius: 4px;
+  transition: background 0.3s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-steel-500);
 }
 
-/* Selection color */
+/* ═══════════════════════════════════
+   Selection & Focus
+   ═══════════════════════════════════ */
+
 ::selection {
   background-color: var(--color-copper);
   color: white;
 }
 
-/* Focus ring */
 *:focus-visible {
   outline: 2px solid var(--color-copper);
   outline-offset: 2px;
 }
 
-/* Reduced motion support */
+/* ═══════════════════════════════════
+   No-JS Fallback
+   ═══════════════════════════════════ */
+
+noscript + main [style] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ═══════════════════════════════════
+   Reduced Motion
+   ═══════════════════════════════════ */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -76,5 +356,17 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-tagline,
+  .hero-title,
+  .hero-subtitle,
+  .hero-cta,
+  .hero-stats,
+  .hero-line,
+  .hero-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

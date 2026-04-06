@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Montserrat } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import ScrollProgress from '@/components/ui/ScrollProgress';
 import { getLocalBusinessSchema } from '@/lib/structured-data';
 import './globals.css';
 
@@ -89,12 +90,22 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        {/* No-JS fallback: ensure all content is visible */}
+        <noscript>
+          <style>{`
+            [style*="opacity: 0"], [style*="opacity:0"] {
+              opacity: 1 !important;
+              transform: none !important;
+            }
+          `}</style>
+        </noscript>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:rounded-sm focus:bg-copper focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

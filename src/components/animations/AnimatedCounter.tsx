@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useInView } from 'framer-motion';
 
 interface AnimatedCounterProps {
   value: number;
@@ -15,14 +14,37 @@ export default function AnimatedCounter({
   duration = 2,
 }: AnimatedCounterProps) {
   const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!isInView) return;
+    const element = ref.current;
+    if (!element) return;
 
-    if (shouldReduceMotion) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold: 0.1, rootMargin: '-60px' }
+    );
+
+    observer.observe(element);
+    const timeout = setTimeout(() => setIsVisible(true), 3000);
+
+    return () => {
+      observer.unobserve(element);
+      clearTimeout(timeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
       setCount(value);
       return;
     }
@@ -43,18 +65,19 @@ export default function AnimatedCounter({
 
     animationFrame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrame);
-  }, [isInView, value, duration, shouldReduceMotion]);
+  }, [isVisible, value, duration]);
 
   return (
-    <motion.span
+    <span
       ref={ref}
       className="tabular-nums"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+        transition: 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+      }}
     >
       {count}{suffix}
-    </motion.span>
+    </span>
   );
 }
