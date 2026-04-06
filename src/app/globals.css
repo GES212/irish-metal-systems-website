@@ -335,17 +335,53 @@ a, button {
 }
 
 /* ═══════════════════════════════════
-   No-JS Fallback
+   Scroll-Triggered Animations (no React dependency)
+   Uses data-animate attribute + is-visible class
+   set by the inline script in layout.tsx
    ═══════════════════════════════════ */
 
-noscript + main [style] {
-  opacity: 1 !important;
-  transform: none !important;
+/* Base: hidden state for animated elements */
+[data-animate] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 0.7s;
+}
+
+[data-animate="up"] { transform: translateY(30px); }
+[data-animate="down"] { transform: translateY(-30px); }
+[data-animate="left"] { transform: translateX(30px); }
+[data-animate="right"] { transform: translateX(-30px); }
+[data-animate="fade"] { transform: none; }
+[data-animate="scale"] { transform: translateY(16px) scale(0.97); }
+
+/* Stagger delays via data-delay */
+[data-delay="1"] { transition-delay: 0.06s; }
+[data-delay="2"] { transition-delay: 0.12s; }
+[data-delay="3"] { transition-delay: 0.18s; }
+[data-delay="4"] { transition-delay: 0.24s; }
+[data-delay="5"] { transition-delay: 0.30s; }
+[data-delay="6"] { transition-delay: 0.36s; }
+[data-delay="s"] { transition-delay: 0.1s; }
+[data-delay="m"] { transition-delay: 0.2s; }
+[data-delay="l"] { transition-delay: 0.3s; }
+
+/* Revealed state */
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
 }
 
 /* ═══════════════════════════════════
-   Reduced Motion
+   Reduced Motion & Fallbacks
    ═══════════════════════════════════ */
+
+/* Reduced motion: show everything immediately */
+html.no-motion [data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

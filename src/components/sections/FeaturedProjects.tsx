@@ -1,67 +1,6 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { projects } from '@/lib/projects-data';
 import FadeIn from '@/components/animations/FadeIn';
-
-function ProjectCard({
-  project,
-  delay = 0,
-  className,
-  children,
-}: {
-  project: typeof projects[number];
-  delay?: number;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    const timeout = setTimeout(() => setIsVisible(true), 3000);
-
-    return () => {
-      observer.unobserve(el);
-      clearTimeout(timeout);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.98)',
-        transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
 
 export default function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
@@ -94,7 +33,7 @@ export default function FeaturedProjects() {
         <div className="mt-12 grid gap-4 lg:grid-cols-5">
           {/* Large featured */}
           {featured[0] && (
-            <ProjectCard project={featured[0]} className="group relative overflow-hidden lg:col-span-3">
+            <div data-animate="scale" className="group relative overflow-hidden lg:col-span-3">
               <div className={`aspect-[4/3] bg-gradient-to-br ${featured[0].gradient} relative transition-transform duration-700 group-hover:scale-[1.02]`}>
                 <svg className="absolute inset-0 h-full w-full opacity-[0.06]" viewBox="0 0 400 300" fill="none">
                   <line x1="200" y1="0" x2="200" y2="300" stroke="white" strokeWidth="0.5" />
@@ -116,16 +55,16 @@ export default function FeaturedProjects() {
                   </p>
                 </div>
               </div>
-            </ProjectCard>
+            </div>
           )}
 
           {/* Right — two stacked */}
           <div className="flex flex-col gap-4 lg:col-span-2">
             {featured.slice(1, 3).map((project, i) => (
-              <ProjectCard
+              <div
                 key={project.id}
-                project={project}
-                delay={0.1 + i * 0.1}
+                data-animate="scale"
+                data-delay={i === 0 ? 's' : 'm'}
                 className="group relative flex-1 overflow-hidden"
               >
                 <div className={`aspect-[16/10] lg:aspect-auto lg:h-full bg-gradient-to-br ${project.gradient} relative transition-transform duration-700 group-hover:scale-[1.02]`}>
@@ -145,14 +84,14 @@ export default function FeaturedProjects() {
                     <p className="mt-0.5 text-xs text-steel-400">{project.location}</p>
                   </div>
                 </div>
-              </ProjectCard>
+              </div>
             ))}
           </div>
         </div>
 
         {/* Bottom horizontal strip */}
         {featured[3] && (
-          <ProjectCard project={featured[3]} delay={0.3} className="group mt-4 overflow-hidden">
+          <div data-animate="up" data-delay="l" className="group mt-4 overflow-hidden">
             <div className={`flex items-end bg-gradient-to-r ${featured[3].gradient} relative h-48 sm:h-56 transition-transform duration-700 group-hover:scale-[1.01]`}>
               <svg className="absolute inset-0 h-full w-full opacity-[0.04]" viewBox="0 0 1200 200" fill="none">
                 <line x1="300" y1="0" x2="300" y2="200" stroke="white" strokeWidth="0.5" />
@@ -170,7 +109,7 @@ export default function FeaturedProjects() {
                 <p className="mt-0.5 text-sm text-steel-400">{featured[3].location}</p>
               </div>
             </div>
-          </ProjectCard>
+          </div>
         )}
 
         <div className="mt-8 sm:hidden">

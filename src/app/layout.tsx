@@ -90,15 +90,37 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* No-JS fallback: ensure all content is visible */}
-        <noscript>
-          <style>{`
-            [style*="opacity: 0"], [style*="opacity:0"] {
-              opacity: 1 !important;
-              transform: none !important;
-            }
-          `}</style>
-        </noscript>
+        {/* Global scroll animation observer — works independently of React hydration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('no-motion');
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.08,rootMargin:'-20px'});
+  function observeAll(){
+    document.querySelectorAll('[data-animate]').forEach(function(el){
+      observer.observe(el);
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',observeAll);
+  }else{
+    observeAll();
+  }
+  window.__scrollObserver=observer;
+  window.__observeAnimations=observeAll;
+})();`,
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:rounded-sm focus:bg-copper focus:px-4 focus:py-2 focus:text-white"
