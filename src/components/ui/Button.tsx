@@ -18,15 +18,15 @@ interface ButtonProps {
 
 const variants = {
   primary:
-    'bg-copper text-white hover:bg-copper-light active:bg-copper-dark shadow-lg shadow-copper/20',
+    'bg-copper text-white hover:bg-copper-light active:bg-copper-dark shadow-xl shadow-copper/10 border border-copper/50',
   secondary:
-    'bg-transparent text-white border border-steel-500 hover:border-copper hover:text-copper',
+    'bg-white/[0.03] text-white border border-white/10 hover:border-copper/50 hover:bg-white/[0.08]',
 };
 
 const sizes = {
-  sm: 'px-5 py-2.5 text-sm',
-  md: 'px-7 py-3.5 text-base',
-  lg: 'px-9 py-4 text-lg',
+  sm: 'px-5 py-2.5 text-[10px]',
+  md: 'px-8 py-4 text-[11px]',
+  lg: 'px-10 py-5 text-[12px]',
 };
 
 export default function Button({
@@ -40,38 +40,41 @@ export default function Button({
   disabled,
 }: ButtonProps) {
   const classes = clsx(
-    'inline-flex items-center justify-center gap-2 font-semibold tracking-wide uppercase transition-all duration-300 rounded-sm',
+    'relative inline-flex items-center justify-center gap-3 font-bold tracking-[0.2em] uppercase transition-all duration-500 overflow-hidden group',
     variants[variant],
     sizes[size],
     disabled && 'opacity-50 pointer-events-none',
     className
   );
 
-  const motionProps = {
-    whileHover: { scale: 1.02 },
-    whileTap: { scale: 0.98 },
-    transition: { type: 'spring' as const, stiffness: 400, damping: 17 },
-  };
+  const innerContent = (
+    <>
+      <span className="relative z-10">{children}</span>
+      {/* Decorative corner accents */}
+      <span className="absolute top-0 left-0 h-1 w-1 bg-white/20 transition-all duration-500 group-hover:h-full group-hover:w-[1px]" />
+      <span className="absolute bottom-0 right-0 h-1 w-1 bg-white/20 transition-all duration-500 group-hover:h-full group-hover:w-[1px]" />
+
+      {/* Subtle shimmer effect on hover */}
+      <span className="absolute inset-0 z-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[100%]" />
+    </>
+  );
 
   if (href) {
     return (
-      <motion.div {...motionProps} className="inline-block">
-        <Link href={href} className={classes}>
-          {children}
-        </Link>
-      </motion.div>
+      <Link href={href} className={classes}>
+        {innerContent}
+      </Link>
     );
   }
 
   return (
-    <motion.button
-      {...motionProps}
+    <button
       type={type}
       onClick={onClick}
       disabled={disabled}
       className={classes}
     >
-      {children}
-    </motion.button>
+      {innerContent}
+    </button>
   );
 }

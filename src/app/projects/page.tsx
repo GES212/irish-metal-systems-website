@@ -25,19 +25,21 @@ export default function ProjectsPage() {
   return (
     <>
       {/* Page Hero */}
-      <section className="relative bg-brand-darkest pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/30 to-transparent" />
+      <section className="relative overflow-hidden bg-brand-darkest pt-32 pb-20 md:pt-48 md:pb-32">
+        <div className="absolute inset-0 bg-grid-technical opacity-[0.1]" />
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
           <FadeIn>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-copper">
-              Our Work
-            </p>
-            <h1 className="max-w-2xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Project Gallery
+            <div className="flex items-center gap-4">
+              <span className="h-px w-12 bg-copper" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-copper">
+                Structural Index
+              </span>
+            </div>
+            <h1 className="mt-8 max-w-3xl font-heading text-5xl font-black uppercase leading-[0.9] tracking-tighter text-white sm:text-7xl lg:text-8xl">
+              Project
+              <br />
+              <span className="text-gradient-copper">Portfolio.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-steel-300 sm:text-lg">
-              Explore our portfolio of steel frame construction projects completed across Ireland.
-            </p>
           </FadeIn>
         </div>
       </section>
@@ -45,56 +47,66 @@ export default function ProjectsPage() {
       {/* Filter + Grid */}
       <section className="bg-brand-darker py-24 md:py-32">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-          {/* Filter buttons */}
+          {/* Filter buttons — Refined Tabs */}
           <FadeIn>
-            <div className="mb-12 flex flex-wrap justify-center gap-2">
+            <div className="mb-20 flex flex-wrap justify-center gap-4 border-b border-white/5 pb-8">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`rounded-sm px-5 py-2.5 text-sm font-medium uppercase tracking-wider transition-all duration-300 ${
+                  className={`relative px-6 py-3 text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 ${
                     activeCategory === cat
-                      ? 'bg-copper text-white shadow-lg shadow-copper/20'
-                      : 'border border-white/10 text-steel-300 hover:border-copper/40 hover:text-white'
+                      ? 'text-white'
+                      : 'text-steel-500 hover:text-white'
                   }`}
                 >
-                  {categoryLabels[cat]}
+                  <span className="relative z-10">{categoryLabels[cat]}</span>
+                  {activeCategory === cat && (
+                    <div className="absolute bottom-0 left-0 h-0.5 w-full bg-copper" />
+                  )}
                 </button>
               ))}
             </div>
           </FadeIn>
 
-          {/* Project Grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Project Grid — High-end Cards */}
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, i) => (
               <div
                 key={project.id}
-                data-animate="scale"
+                data-animate="up"
                 data-delay={String(Math.min(i + 1, 6))}
-                className="group relative overflow-hidden rounded-sm"
+                className="group relative"
               >
-                <div className={`aspect-[4/3] bg-gradient-to-br ${project.gradient} relative transition-transform duration-700 group-hover:scale-[1.03]`}>
-                  <div className="absolute inset-0 opacity-[0.07]">
-                    <svg className="h-full w-full" viewBox="0 0 400 300" fill="none">
-                      <line x1="80" y1="0" x2="80" y2="300" stroke="white" strokeWidth="0.5" />
-                      <line x1="160" y1="0" x2="160" y2="300" stroke="white" strokeWidth="0.5" />
-                      <line x1="240" y1="0" x2="240" y2="300" stroke="white" strokeWidth="0.5" />
-                      <line x1="320" y1="0" x2="320" y2="300" stroke="white" strokeWidth="0.5" />
-                      <line x1="0" y1="75" x2="400" y2="75" stroke="white" strokeWidth="0.5" />
-                      <line x1="0" y1="150" x2="400" y2="150" stroke="white" strokeWidth="0.5" />
-                      <line x1="0" y1="225" x2="400" y2="225" stroke="white" strokeWidth="0.5" />
-                    </svg>
-                  </div>
-                  <div className="absolute inset-0 bg-brand-darkest/0 transition-colors duration-500 group-hover:bg-brand-darkest/40" />
-                  <div className="absolute inset-0 flex flex-col justify-end p-5">
-                    <span className={`mb-2 inline-block w-fit rounded-sm px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${categoryColors[project.category]}`}>
-                      {project.category.replace('-', ' ')}
-                    </span>
-                    <h3 className="font-heading text-lg font-bold text-white">{project.title}</h3>
-                    <p className="text-xs text-steel-300">{project.location}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-steel-200 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
-                      {project.description}
+                <div className={`aspect-[4/5] bg-gradient-to-br ${project.gradient} border-technical overflow-hidden transition-transform duration-700 group-hover:-translate-y-2`}>
+                  <div className="absolute inset-0 bg-grid-technical opacity-20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-darkest via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
+
+                  {/* Content Overlay */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-8">
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="h-[1px] w-4 bg-copper" />
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-copper">
+                        {project.category.replace('-', ' ')}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-2xl font-extrabold uppercase tracking-tight text-white">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-steel-400">
+                      {project.location}
                     </p>
+
+                    <div className="mt-6 overflow-hidden">
+                      <p className="translate-y-12 text-sm leading-relaxed text-steel-200 transition-transform duration-500 group-hover:translate-y-0">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* ID Tag */}
+                  <div className="absolute top-6 right-6 font-mono text-[9px] text-white/10 group-hover:text-white/30 transition-colors">
+                    # {project.id.toUpperCase()}
                   </div>
                 </div>
               </div>
