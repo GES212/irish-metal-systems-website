@@ -3,104 +3,111 @@
 import Link from 'next/link';
 import { COMPANY } from '@/lib/constants';
 
+import Button from '@/components/ui/Button';
+
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-brand-darkest">
-      {/* Animated atmospheric glow blobs */}
-      <div className="absolute -top-[200px] -right-[200px] h-[800px] w-[800px] rounded-full bg-copper/[0.03] blur-[120px] animate-glow-drift" />
-      <div className="absolute -bottom-[100px] -left-[100px] h-[600px] w-[600px] rounded-full bg-brand-dark/60 blur-[80px] animate-glow-drift-alt" />
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-darkest pt-20">
+      {/* Background: Technical Layers */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-grid-technical opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-darkest via-transparent to-brand-darkest" />
 
-      {/* Architectural blueprint grid */}
-      <div className="absolute inset-0 opacity-[0.035]">
-        <svg className="h-full w-full" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <line x1="360" y1="0" x2="360" y2="900" stroke="white" strokeWidth="1" />
-          <line x1="720" y1="0" x2="720" y2="900" stroke="white" strokeWidth="0.5" />
-          <line x1="1080" y1="0" x2="1080" y2="900" stroke="white" strokeWidth="1" />
-          <line x1="0" y1="450" x2="1440" y2="450" stroke="white" strokeWidth="0.5" />
-          <line x1="360" y1="0" x2="720" y2="450" stroke="white" strokeWidth="0.4" />
-          <line x1="720" y1="0" x2="1080" y2="450" stroke="white" strokeWidth="0.4" />
-          <line x1="720" y1="450" x2="1080" y2="900" stroke="white" strokeWidth="0.4" />
-        </svg>
+        {/* Large technical SVG motif */}
+        <div className="absolute -right-20 top-1/2 h-[800px] w-[800px] -translate-y-1/2 opacity-[0.03] lg:opacity-[0.07]">
+          <svg viewBox="0 0 100 100" fill="none" className="h-full w-full stroke-white" strokeWidth="0.1">
+            <circle cx="50" cy="50" r="40" />
+            <circle cx="50" cy="50" r="30" />
+            <path d="M50 10V90M10 50H90" />
+            <path d="M21.7 21.7L78.3 78.3M78.3 21.7L21.7 78.3" />
+            <rect x="25" y="25" width="50" height="50" />
+          </svg>
+        </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-brand-darkest to-transparent" />
+      {/* Main Content Layout */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-16 lg:grid-cols-12">
 
-      {/* Main content — CSS animations ensure text is always visible */}
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl items-end px-5 pb-24 pt-32 sm:items-center sm:px-8 sm:pb-32 lg:px-12">
-        <div className="grid w-full gap-12 lg:grid-cols-12">
-          {/* Left: text content */}
-          <div className="lg:col-span-7">
-            {/* Tagline with animated line */}
-            <div className="hero-tagline flex items-center gap-4">
-              <span className="hero-line h-px w-12 bg-copper" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.35em] text-copper/80">
-                Est. {COMPANY.founded}
+          {/* Content Column */}
+          <div className="lg:col-span-8 lg:pt-12">
+            <div className="hero-tagline flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-copper" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-copper">
+                Engineering Excellence Ireland
               </span>
             </div>
 
-            {/* Main headline — CSS animation, no JS dependency */}
-            <h1 className="hero-title mt-6 font-heading text-[clamp(2.25rem,6vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-white">
-              Building
+            <h1 className="hero-title mt-8 font-heading text-[clamp(2.5rem,8vw,6.5rem)] font-black uppercase leading-[0.85] tracking-tighter text-white">
+              Precision
               <br />
-              Ireland&apos;s Future
+              <span className="text-gradient-copper">Structural</span>
               <br />
-              <span className="text-steel-300">in Steel</span>
+              Steelwork
             </h1>
 
-            {/* Subtitle */}
-            <p className="hero-subtitle mt-8 max-w-md text-[1.0625rem] leading-[1.75] text-steel-300">
-              Precision-engineered steel frame construction
-              for residential, commercial, and agricultural
-              projects across Ireland.
-            </p>
+            <div className="hero-subtitle mt-10 max-w-xl border-l-2 border-white/5 pl-8">
+              <p className="text-lg leading-relaxed text-steel-300 sm:text-xl">
+                We deliver high-spec steel frame solutions for residential and commercial
+                architecture across Ireland. Built to last, engineered to perfection.
+              </p>
+            </div>
 
-            {/* CTA buttons */}
-            <div className="hero-cta mt-10 flex flex-wrap items-center gap-5">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 bg-copper px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-500 hover:bg-copper-light hover:shadow-lg hover:shadow-copper/20 hover:-translate-y-0.5"
-              >
-                Get a Free Quote
-                <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
-                </svg>
-              </Link>
+            <div className="hero-cta mt-12 flex flex-wrap items-center gap-6">
+              <Button href="/contact" size="lg">
+                Start Consultation
+              </Button>
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-steel-300 transition-colors duration-300 hover:text-white"
+                className="group flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-steel-400 transition-all hover:text-white"
               >
-                View our work
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                View Portfolio
+                <span className="h-[1px] w-6 bg-steel-600 transition-all group-hover:w-10 group-hover:bg-copper" />
               </Link>
             </div>
           </div>
 
-          {/* Right: stat strip */}
-          <div className="hero-stats hidden lg:col-span-4 lg:col-start-9 lg:flex lg:flex-col lg:justify-end">
-            <div className="border-l border-white/[0.06] pl-8">
-              <div className="space-y-10">
-                {[
-                  { val: '500+', label: 'Projects delivered' },
-                  { val: '26', label: 'Counties served' },
-                  { val: '10+', label: 'Years of expertise' },
-                ].map((s) => (
-                  <div key={s.label}>
-                    <p className="font-heading text-3xl font-bold tracking-tight text-white">
-                      {s.val}
-                    </p>
-                    <p className="mt-1 text-sm text-steel-400">{s.label}</p>
-                  </div>
-                ))}
-              </div>
+          {/* Stats/Technical column */}
+          <div className="hero-stats hidden flex-col justify-end lg:col-span-4 lg:flex">
+            <div className="space-y-12 border-l border-white/5 pl-10 pb-12">
+              {[
+                { label: 'Projects Completed', val: '500+', unit: 'units' },
+                { label: 'Technical Expertise', val: '10+', unit: 'years' },
+                { label: 'Client Satisfaction', val: '100%', unit: 'verified' },
+              ].map((stat) => (
+                <div key={stat.label} className="group">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-steel-500 transition-colors group-hover:text-copper">
+                    {stat.label}
+                  </p>
+                  <p className="mt-1 font-heading text-4xl font-extrabold text-white">
+                    {stat.val}
+                  </p>
+                  <p className="mt-1 text-[10px] italic text-steel-600">
+                    // {stat.unit}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator — CSS animated */}
-      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:block">
-        <div className="hero-scroll h-8 w-px bg-gradient-to-b from-steel-500/50 to-transparent" />
+      {/* Decorative vertical coordinates */}
+      <div className="absolute left-6 top-1/2 hidden -translate-y-1/2 flex-col gap-20 opacity-20 lg:flex">
+        <span className="rotate-90 text-[10px] font-mono tracking-widest text-steel-500">53.3498° N</span>
+        <span className="rotate-90 text-[10px] font-mono tracking-widest text-steel-500">6.2603° W</span>
+      </div>
+
+      {/* Corner Brackets */}
+      <div className="absolute left-10 top-32 h-8 w-8 border-l border-t border-white/10" />
+      <div className="absolute bottom-10 right-10 h-8 w-8 border-b border-r border-white/10" />
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+        <div className="hero-scroll flex flex-col items-center gap-3">
+          <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-steel-500">Scroll</span>
+          <div className="h-12 w-[1px] bg-gradient-to-b from-copper to-transparent" />
+        </div>
       </div>
     </section>
   );

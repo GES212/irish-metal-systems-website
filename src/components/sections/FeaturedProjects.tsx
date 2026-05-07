@@ -6,115 +6,90 @@ export default function FeaturedProjects() {
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section className="relative bg-brand-darkest py-20 md:py-28">
+    <section className="relative bg-brand-darkest py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="flex items-end justify-between gap-8">
+        <div className="flex items-end justify-between gap-8 pb-12 border-b border-white/5">
           <FadeIn>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-copper">
-              Selected Work
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Recent projects
+            <div className="flex items-center gap-3">
+              <span className="h-px w-6 bg-copper" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-copper">
+                Selected Portfolio
+              </p>
+            </div>
+            <h2 className="mt-6 font-heading text-4xl font-extrabold uppercase tracking-tighter text-white sm:text-5xl">
+              Structural
+              <br />
+              <span className="text-steel-400">Landmarks.</span>
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
             <Link
               href="/projects"
-              className="group hidden items-center gap-2 text-sm font-medium text-steel-400 transition-colors duration-300 hover:text-copper sm:inline-flex"
+              className="group hidden items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-steel-400 transition-colors duration-300 hover:text-white sm:inline-flex"
             >
-              View all
-              <span className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+              All Projects
+              <span className="h-[1px] w-8 bg-steel-800 transition-all group-hover:w-12 group-hover:bg-copper" />
             </Link>
           </FadeIn>
         </div>
 
-        {/* Asymmetric project grid */}
-        <div className="mt-12 grid gap-4 lg:grid-cols-5">
-          {/* Large featured */}
-          {featured[0] && (
-            <div data-animate="scale" className="group relative overflow-hidden lg:col-span-3">
-              <div className={`aspect-[4/3] bg-gradient-to-br ${featured[0].gradient} relative transition-transform duration-700 group-hover:scale-[1.02]`}>
-                <svg className="absolute inset-0 h-full w-full opacity-[0.06]" viewBox="0 0 400 300" fill="none">
-                  <line x1="200" y1="0" x2="200" y2="300" stroke="white" strokeWidth="0.5" />
-                  <line x1="0" y1="150" x2="400" y2="150" stroke="white" strokeWidth="0.5" />
-                  <line x1="0" y1="0" x2="200" y2="150" stroke="white" strokeWidth="0.3" />
-                  <line x1="200" y1="150" x2="400" y2="0" stroke="white" strokeWidth="0.3" />
-                </svg>
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-darkest/80 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 sm:p-8">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-copper">
-                    {featured[0].category.replace('-', ' ')}
-                  </p>
-                  <h3 className="mt-2 font-heading text-2xl font-bold text-white sm:text-3xl">
-                    {featured[0].title}
-                  </h3>
-                  <p className="mt-1 text-sm text-steel-300">{featured[0].location}</p>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-steel-400 opacity-0 transition-all duration-500 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
-                    {featured[0].description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+        {/* High-end Project Display */}
+        <div className="mt-16 grid gap-12">
+          {featured.slice(0, 3).map((project, i) => (
+            <div
+              key={project.id}
+              data-animate="up"
+              data-delay={String(i * 0.1)}
+              className={`group grid items-center gap-12 lg:grid-cols-12 ${
+                i % 2 === 1 ? 'lg:direction-rtl' : ''
+              }`}
+            >
+              {/* Image/Visual Area */}
+              <div className={`relative overflow-hidden lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div className={`aspect-[16/9] bg-gradient-to-br ${project.gradient} border-technical transition-transform duration-1000 group-hover:scale-[1.02]`}>
+                  <div className="absolute inset-0 bg-grid-technical opacity-20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-darkest/60 to-transparent" />
 
-          {/* Right — two stacked */}
-          <div className="flex flex-col gap-4 lg:col-span-2">
-            {featured.slice(1, 3).map((project, i) => (
-              <div
-                key={project.id}
-                data-animate="scale"
-                data-delay={i === 0 ? 's' : 'm'}
-                className="group relative flex-1 overflow-hidden"
-              >
-                <div className={`aspect-[16/10] lg:aspect-auto lg:h-full bg-gradient-to-br ${project.gradient} relative transition-transform duration-700 group-hover:scale-[1.02]`}>
-                  <svg className="absolute inset-0 h-full w-full opacity-[0.05]" viewBox="0 0 400 300" fill="none">
-                    <line x1="100" y1="0" x2="100" y2="300" stroke="white" strokeWidth="0.5" />
-                    <line x1="300" y1="0" x2="300" y2="300" stroke="white" strokeWidth="0.5" />
-                    <line x1="0" y1="150" x2="400" y2="150" stroke="white" strokeWidth="0.5" />
-                  </svg>
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-darkest/70 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-5">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-copper">
-                      {project.category.replace('-', ' ')}
-                    </p>
-                    <h3 className="mt-1.5 font-heading text-lg font-bold text-white">
-                      {project.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-steel-400">{project.location}</p>
+                  {/* Technical Overlay */}
+                  <div className="absolute top-4 left-4 font-mono text-[9px] text-white/20">
+                    IMS_REF: {project.id.toUpperCase()} // STRUCTURAL_FRAME
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Bottom horizontal strip */}
-        {featured[3] && (
-          <div data-animate="up" data-delay="l" className="group mt-4 overflow-hidden">
-            <div className={`flex items-end bg-gradient-to-r ${featured[3].gradient} relative h-48 sm:h-56 transition-transform duration-700 group-hover:scale-[1.01]`}>
-              <svg className="absolute inset-0 h-full w-full opacity-[0.04]" viewBox="0 0 1200 200" fill="none">
-                <line x1="300" y1="0" x2="300" y2="200" stroke="white" strokeWidth="0.5" />
-                <line x1="600" y1="0" x2="600" y2="200" stroke="white" strokeWidth="0.5" />
-                <line x1="900" y1="0" x2="900" y2="200" stroke="white" strokeWidth="0.5" />
-              </svg>
-              <div className="absolute inset-0 bg-gradient-to-r from-brand-darkest/60 via-transparent to-transparent" />
-              <div className="relative p-6 sm:p-8">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-copper">
-                  {featured[3].category.replace('-', ' ')}
+              {/* Text Area */}
+              <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1 lg:text-right' : ''}`}>
+                <p className="font-mono text-[10px] text-copper">
+                  // {project.category.toUpperCase()}
                 </p>
-                <h3 className="mt-1.5 font-heading text-xl font-bold text-white">
-                  {featured[3].title}
+                <h3 className="mt-4 font-heading text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
+                  {project.title}
                 </h3>
-                <p className="mt-0.5 text-sm text-steel-400">{featured[3].location}</p>
+                <p className="mt-2 text-sm font-medium tracking-widest text-steel-500">
+                  {project.location.toUpperCase()}
+                </p>
+                <p className="mt-6 text-base leading-relaxed text-steel-400">
+                  {project.description}
+                </p>
+                <div className={`mt-10 flex ${i % 2 === 1 ? 'lg:justify-end' : ''}`}>
+                  <Link
+                    href={`/projects`}
+                    className="group flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white"
+                  >
+                    Explore Case Study
+                    <span className="h-[1px] w-6 bg-copper transition-all group-hover:w-10" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          ))}
+        </div>
 
-        <div className="mt-8 sm:hidden">
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-copper">
-            View all projects &rarr;
+        <div className="mt-16 border-t border-white/5 pt-8 sm:hidden">
+          <Link href="/projects" className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-copper">
+            View All Projects
+            <span className="h-[1px] w-8 bg-copper" />
           </Link>
         </div>
       </div>

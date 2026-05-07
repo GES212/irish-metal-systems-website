@@ -26,19 +26,21 @@ export default function ContactPage() {
   return (
     <>
       {/* Page Hero */}
-      <section className="relative bg-brand-darkest pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/30 to-transparent" />
+      <section className="relative overflow-hidden bg-brand-darkest pt-32 pb-20 md:pt-48 md:pb-32">
+        <div className="absolute inset-0 bg-grid-technical opacity-[0.1]" />
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
           <FadeIn>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-copper">
-              Get In Touch
-            </p>
-            <h1 className="max-w-2xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Let&apos;s Discuss Your Project
+            <div className="flex items-center gap-4">
+              <span className="h-px w-12 bg-copper" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-copper">
+                Direct Channel
+              </span>
+            </div>
+            <h1 className="mt-8 max-w-3xl font-heading text-5xl font-black uppercase leading-[0.9] tracking-tighter text-white sm:text-7xl lg:text-8xl">
+              Initiate
+              <br />
+              <span className="text-gradient-copper">Consultation.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-steel-300 sm:text-lg">
-              Whether you have a question, need a quote, or want to discuss your project in detail, we&apos;re here to help.
-            </p>
           </FadeIn>
         </div>
       </section>
@@ -46,35 +48,38 @@ export default function ContactPage() {
       {/* Contact Content */}
       <section className="bg-brand-darker py-24 md:py-32">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-16 lg:grid-cols-5">
+          <div className="grid gap-20 lg:grid-cols-5">
             {/* Form */}
             <SlideIn direction="left" className="lg:col-span-3">
-              <div className="rounded-sm border border-white/5 bg-brand-charcoal/30 p-8 sm:p-10">
-                <h2 className="mb-6 font-heading text-2xl font-bold text-white">
-                  Send Us a Message
-                </h2>
+              <div className="border-technical bg-brand-charcoal/20 p-8 sm:p-12">
+                <div className="mb-10 flex items-center gap-4">
+                  <div className="h-2 w-2 bg-copper" />
+                  <h2 className="font-heading text-xl font-bold uppercase tracking-widest text-white">
+                    Project Submission
+                  </h2>
+                </div>
 
                 {submitted ? (
                   <FadeIn>
                     <div className="flex flex-col items-center py-12 text-center">
-                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-copper/30 bg-copper/10">
-                        <svg className="h-8 w-8 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      <div className="mb-6 flex h-20 w-20 items-center justify-center border border-copper/30 bg-copper/5">
+                        <svg className="h-10 w-10 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1">
+                          <path strokeLinecap="square" d="M5 13l4 4L19 7" />
                         </svg>
                       </div>
-                      <h3 className="font-heading text-xl font-semibold text-white">
-                        Message Sent
+                      <h3 className="font-heading text-2xl font-bold uppercase text-white">
+                        Transmission Received
                       </h3>
-                      <p className="mt-2 max-w-sm text-sm text-steel-300">
-                        Thank you for your enquiry. We&apos;ll be in touch within 24 hours to discuss your project.
+                      <p className="mt-4 max-w-sm text-base text-steel-400">
+                        Your project parameters have been logged. Our engineering team will review and respond within 24 standard business hours.
                       </p>
                     </div>
                   </FadeIn>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-steel-200">
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    <div className="grid gap-8 sm:grid-cols-2">
+                      <div className="group relative">
+                        <label htmlFor="name" className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-steel-500 transition-colors group-focus-within:text-copper">
                           Full Name <span className="text-copper">*</span>
                         </label>
                         <input
@@ -83,13 +88,13 @@ export default function ContactPage() {
                           required
                           value={formState.name}
                           onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                          className="w-full rounded-sm border border-white/10 bg-brand-dark/50 px-4 py-3 text-sm text-white placeholder-steel-500 transition-colors focus:border-copper/50 focus:outline-none"
-                          placeholder="John Murphy"
+                          className="w-full border-b border-white/10 bg-transparent py-4 text-sm text-white placeholder-steel-600 transition-colors focus:border-copper focus:outline-none"
+                          placeholder="EX: JOHN MURPHY"
                         />
                       </div>
-                      <div>
-                        <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-steel-200">
-                          Email <span className="text-copper">*</span>
+                      <div className="group relative">
+                        <label htmlFor="email" className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-steel-500 transition-colors group-focus-within:text-copper">
+                          Electronic Mail <span className="text-copper">*</span>
                         </label>
                         <input
                           id="email"
@@ -97,49 +102,49 @@ export default function ContactPage() {
                           required
                           value={formState.email}
                           onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                          className="w-full rounded-sm border border-white/10 bg-brand-dark/50 px-4 py-3 text-sm text-white placeholder-steel-500 transition-colors focus:border-copper/50 focus:outline-none"
-                          placeholder="john@example.ie"
+                          className="w-full border-b border-white/10 bg-transparent py-4 text-sm text-white placeholder-steel-600 transition-colors focus:border-copper focus:outline-none"
+                          placeholder="EX: JOHN@ENGINEER.IE"
                         />
                       </div>
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-steel-200">
-                          Phone
+                    <div className="grid gap-8 sm:grid-cols-2">
+                      <div className="group relative">
+                        <label htmlFor="phone" className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-steel-500 transition-colors group-focus-within:text-copper">
+                          Phone Contact
                         </label>
                         <input
                           id="phone"
                           type="tel"
                           value={formState.phone}
                           onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                          className="w-full rounded-sm border border-white/10 bg-brand-dark/50 px-4 py-3 text-sm text-white placeholder-steel-500 transition-colors focus:border-copper/50 focus:outline-none"
+                          className="w-full border-b border-white/10 bg-transparent py-4 text-sm text-white placeholder-steel-600 transition-colors focus:border-copper focus:outline-none"
                           placeholder="+353 XX XXX XXXX"
                         />
                       </div>
-                      <div>
-                        <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-steel-200">
-                          Service Interest
+                      <div className="group relative">
+                        <label htmlFor="service" className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-steel-500 transition-colors group-focus-within:text-copper">
+                          Structural Category
                         </label>
                         <select
                           id="service"
                           value={formState.service}
                           onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                          className="w-full rounded-sm border border-white/10 bg-brand-dark/50 px-4 py-3 text-sm text-white transition-colors focus:border-copper/50 focus:outline-none"
+                          className="w-full border-b border-white/10 bg-transparent py-4 text-sm text-white transition-colors focus:border-copper focus:outline-none appearance-none cursor-pointer"
                         >
-                          <option value="">Select a service</option>
+                          <option value="" className="bg-brand-darkest">SELECT CATEGORY</option>
                           {services.map((s) => (
-                            <option key={s.slug} value={s.slug}>
-                              {s.title}
+                            <option key={s.slug} value={s.slug} className="bg-brand-darkest">
+                              {s.title.toUpperCase()}
                             </option>
                           ))}
                         </select>
                       </div>
                     </div>
 
-                    <div>
-                      <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-steel-200">
-                        Project Details <span className="text-copper">*</span>
+                    <div className="group relative">
+                      <label htmlFor="message" className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-steel-500 transition-colors group-focus-within:text-copper">
+                        Project Brief <span className="text-copper">*</span>
                       </label>
                       <textarea
                         id="message"
@@ -147,14 +152,16 @@ export default function ContactPage() {
                         rows={5}
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                        className="w-full resize-none rounded-sm border border-white/10 bg-brand-dark/50 px-4 py-3 text-sm text-white placeholder-steel-500 transition-colors focus:border-copper/50 focus:outline-none"
-                        placeholder="Tell us about your project - type of build, size, location, timeline, etc."
+                        className="w-full resize-none border-b border-white/10 bg-transparent py-4 text-sm text-white placeholder-steel-600 transition-colors focus:border-copper focus:outline-none"
+                        placeholder="PROVIDE TECHNICAL DETAILS, LOCATION, AND TIMELINE..."
                       />
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full sm:w-auto">
-                      Send Enquiry
-                    </Button>
+                    <div className="pt-4">
+                      <Button type="submit" size="lg" className="w-full sm:w-auto">
+                        Submit Transmission
+                      </Button>
+                    </div>
                   </form>
                 )}
               </div>

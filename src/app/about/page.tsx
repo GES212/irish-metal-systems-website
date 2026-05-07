@@ -60,58 +60,72 @@ export default function AboutPage() {
       />
 
       {/* Page Hero — editorial, left-aligned */}
-      <section className="relative bg-brand-darkest pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/20 to-transparent" />
+      <section className="relative overflow-hidden bg-brand-darkest pt-32 pb-16 md:pt-48 md:pb-32">
+        <div className="absolute inset-0 bg-grid-technical opacity-[0.1]" />
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
           <FadeIn>
             <div className="flex items-center gap-4">
               <span className="h-px w-12 bg-copper" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.35em] text-copper">
-                About Us
+              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-copper">
+                Legacy of Steel
               </span>
             </div>
-            <h1 className="mt-6 max-w-2xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Built on expertise,
+            <h1 className="mt-8 max-w-3xl font-heading text-5xl font-black uppercase leading-[0.9] tracking-tighter text-white sm:text-7xl lg:text-8xl">
+              Precision
               <br />
-              driven by quality.
+              <span className="text-gradient-copper">Beyond Measure.</span>
             </h1>
           </FadeIn>
         </div>
       </section>
 
       {/* Our Story — asymmetric grid */}
-      <section className="bg-brand-darker py-20 md:py-28">
+      <section className="bg-brand-darker py-24 md:py-32">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-16 lg:grid-cols-12">
+          <div className="grid gap-20 lg:grid-cols-12">
             <SlideIn direction="left" className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-copper">
-                Our Story
-              </p>
-              <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
-                A decade of steel frame excellence
+              <div className="flex items-center gap-3">
+                <span className="h-px w-6 bg-copper" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-copper">
+                  Our Narrative
+                </p>
+              </div>
+              <h2 className="mt-6 font-heading text-4xl font-extrabold uppercase tracking-tighter text-white sm:text-5xl">
+                A Decade of
+                <br />
+                <span className="text-steel-400">Engineering.</span>
               </h2>
-              <div className="mt-6 space-y-4 text-base leading-[1.8] text-steel-400">
+              <div className="mt-10 space-y-8 border-l border-white/5 pl-10 text-lg leading-relaxed text-steel-400">
                 <p>
-                  Founded in {COMPANY.founded}, Irish Metal Systems was born from a passion for quality construction and a belief that steel frame building represents the future of construction in Ireland.
+                  Established in {COMPANY.founded}, Irish Metal Systems emerged with a singular vision: to redefine Irish construction through precision steel engineering.
                 </p>
                 <p>
-                  What started as a small operation has grown into one of Ireland&apos;s most trusted steel frame construction companies, delivering projects across all 26 counties. Our growth has been built on a simple foundation: exceptional quality, honest pricing, and reliable service.
+                  We believe that every structure is an engineered masterpiece. From initial fabrication to final site assembly, we maintain tolerances that traditional building methods simply cannot match.
                 </p>
                 <p>
-                  Today, our experienced team handles everything from residential new builds to large-scale commercial and agricultural projects. Every frame we fabricate and erect carries our commitment to precision engineering and structural integrity.
+                  Today, we stand as a benchmark for quality in the Irish steel industry, serving all 26 counties with a portfolio that spans luxury residential to heavy industrial infrastructure.
                 </p>
               </div>
             </SlideIn>
             <SlideIn direction="right" className="lg:col-span-5 lg:col-start-8">
               <div className="relative">
-                <div className="aspect-[3/4] overflow-hidden bg-gradient-to-br from-brand-charcoal to-brand-dark">
-                  <div className="absolute inset-0 flex items-end justify-start p-8">
-                    <div>
-                      <p className="font-heading text-6xl font-extrabold text-white/10">
-                        {COMPANY.founded}
-                      </p>
-                      <p className="mt-2 text-sm text-steel-500">Year established</p>
-                    </div>
+                <div className="aspect-[4/5] overflow-hidden bg-brand-dark border-technical">
+                  <div className="absolute inset-0 bg-grid-technical opacity-20" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                    <p className="font-heading text-8xl font-black text-white/5">
+                      {COMPANY.founded}
+                    </p>
+                    <div className="mt-4 h-[1px] w-12 bg-copper/40" />
+                    <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.3em] text-steel-500">
+                      Standard Established
+                    </p>
+                  </div>
+
+                  {/* Technical Overlay */}
+                  <div className="absolute bottom-6 left-6 font-mono text-[9px] text-steel-600">
+                    COORD: 53.3498° N / 6.2603° W
+                    <br />
+                    REF: IMS_CORP_HQ
                   </div>
                 </div>
               </div>
